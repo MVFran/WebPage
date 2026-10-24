@@ -96,6 +96,7 @@ async function resolveView(path, section, id, sub) {
 
   if (section === 'proyectos' && id && !sub) return projectView(id);
   if (section === 'articulos' && id && !sub) return articleView(id);
+  if (section === 'proyectos' && id && sub)  return noteView(id, sub, 'proyectos');
   if (section === 'cursos'    && id && !sub) return courseView(id);
   if (section === 'cursos'    && id && sub)  return noteView(id, sub);
 
@@ -321,7 +322,8 @@ function setupFilters() {
 async function projectView(id) {
   const project = (await loadProjectList()).find(p => p.id === id);
   if (!project) return notFoundView();
-  const doc = await loadDocument(project.file);
+  const doc = project.file ? await loadDocument(project.file) : null;
+  const notes = project.notes ?? [];
 
   const links = [
     project.repo && `<a class="btn btn-primary" href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer">Ver repositorio</a>`,
@@ -338,9 +340,17 @@ async function projectView(id) {
       description: project.description,
       tags: project.tags,
       actions: links,
-      doc,
+      doc: doc ?? { html: '', toc: [] },
+      extra: notes.length ? `
+        <section style="margin-top: var(--space-10)">
+          <h2 class="section-title" style="margin-bottom: var(--space-5)">Módulos</h2>
+          <div class="note-list">
+            ${notes.map(n => `<a class="note-item" href="/proyectos/${encodeURIComponent(project.id)}/${encodeURIComponent(n.id)}">
+              <span class="note-title">${escapeHTML(n.title)}</span><span class="badge">Notas</span></a>`).join('')}
+          </div>
+        </section>` : '',
     }),
-    after: () => setupToc(doc),
+    after: () => doc && setupToc(doc),
   };
 }
 
@@ -398,8 +408,10 @@ async function courseView(id) {
   };
 }
 
-async function noteView(courseId, noteId) {
-  const course = (await loadCourseList()).find(c => c.id === courseId);
+async function noteView(courseId, noteId, section = 'cursos') {
+  const isProject = section === 'proyectos';
+  const list   = isProject ? await loadProjectList() : await loadCourseList();
+  const course = list.find(c => c.id === courseId);
   const notes  = (course?.notes ?? []).filter(n => n.type === 'markdown');
   const pos    = notes.findIndex(n => n.id === noteId);
   if (pos === -1) return notFoundView();
@@ -408,18 +420,20 @@ async function noteView(courseId, noteId) {
   const doc  = await loadDocument(note.file);
   const prev = notes[pos - 1];
   const next = notes[pos + 1];
-  const href = n => `/cursos/${encodeURIComponent(course.id)}/${encodeURIComponent(n.id)}`;
+  const base = `/${section}/${encodeURIComponent(course.id)}`;
+  const href = n => `${base}/${encodeURIComponent(n.id)}`;
+  const label = isProject ? 'proyecto' : 'curso';
 
   return {
     title: `${note.title} — ${course.title}`,
-    description: `Notas del curso ${course.title}.`,
+    description: `Notas del ${label} ${course.title}.`,
     html: readingPage({
-      crumbs: [['Cursos', '/cursos'], [course.title, `/cursos/${encodeURIComponent(course.id)}`], [note.title]],
+      crumbs: [[isProject ? 'Proyectos' : 'Cursos', `/${section}`], [course.title, base], [note.title]],
       meta: [course.institution],
       title: note.title,
       doc,
       footer: (prev || next) ? `
-        <nav class="pager" aria-label="Notas del curso">
+        <nav class="pager" aria-label="Módulos del ${label}">
           ${prev ? `<a class="prev" href="${href(prev)}"><small>← Anterior</small>${escapeHTML(prev.title)}</a>` : ''}
           ${next ? `<a class="next" href="${href(next)}"><small>Siguiente →</small>${escapeHTML(next.title)}</a>` : ''}
         </nav>` : '',
@@ -476,7 +490,7 @@ function breadcrumb(items) {
   }).join('')}</nav>`;
 }
 
-function readingPage({ crumbs, meta = [], title, description, tags, actions, doc, footer = '' }) {
+function readingPage({ crumbs, meta = [], title, description, tags, actions, doc, footer = '', extra = '' }) {
   const hasToc = doc.toc.length >= 3;
   return `
     <div class="container${hasToc ? '' : ' container-narrow'}">
@@ -491,6 +505,7 @@ function readingPage({ crumbs, meta = [], title, description, tags, actions, doc
             ${actions ? `<div class="btn-row">${actions}</div>` : ''}
           </header>
           <article class="content">${doc.html}</article>
+          ${extra}
           ${footer}
         </div>
         ${hasToc ? `

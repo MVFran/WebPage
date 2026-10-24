@@ -16,7 +16,7 @@ Universidad Nacional Autónoma de México $\cdot$ *2020 – 2025*
 EPA Digital $\cdot$ *Enero 2026 – Actual*
 
 **Ayudante de Investigador**  
-Instituto de Física $\cdot$ *Enero 2025 – Enero 2026*
+Instituto de Física, UNAM $\cdot$ *Enero 2025 – Enero 2026*
 
 ## Habilidades
 

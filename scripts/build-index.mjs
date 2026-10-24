@@ -144,8 +144,8 @@ function collect(dir, kind) {
 // ------------------------------------------------------------
 // Cursos: carpeta por curso, con course.md (opcional) + notas .md / .pdf
 // ------------------------------------------------------------
-function collectCourses() {
-  const folder = join(CONTENT, 'courses');
+function collectCourses(dirName = 'courses', kind = 'course') {
+  const folder = join(CONTENT, dirName);
   if (!existsSync(folder)) return [];
 
   return readdirSync(folder)
@@ -180,9 +180,10 @@ function collectCourses() {
       }
 
       notes.forEach(n => delete n.order);
-      searchDocs.push({ id: meta.id, type: 'course', text: plainText(meta.body).slice(0, 4000) });
+      searchDocs.push({ id: meta.id, type: kind, text: plainText(meta.body).slice(0, 4000) });
 
       return {
+        ...(kind === 'project' && { type: meta.data.type || 'programming', repo: meta.data.repo, demo: meta.data.demo, featured: meta.data.featured || undefined }),
         id: meta.id,
         title: meta.title,
         institution: meta.data.institution || '',
@@ -201,7 +202,8 @@ function collectCourses() {
 // Salida
 // ------------------------------------------------------------
 const index = {
-  projects: collect('projects', 'project'),
+  projects: [...collect('projects', 'project'), ...collectCourses('projects', 'project')]
+    .sort((a, b) => b.date.localeCompare(a.date)),
   blog:     collect('blog', 'blog'),
   courses:  collectCourses(),
 };
@@ -211,7 +213,10 @@ writeFileSync(join(CONTENT, 'search.json'), JSON.stringify(searchDocs, null, 2) 
 
 const urls = [
   '/', '/proyectos', '/articulos', '/cursos', '/sobre-mi',
-  ...index.projects.map(p => `/proyectos/${p.id}`),
+  ...index.projects.flatMap(p => [
+    `/proyectos/${p.id}`,
+    ...(p.notes ?? []).filter(n => n.type === 'markdown').map(n => `/proyectos/${p.id}/${n.id}`),
+  ]),
   ...index.blog.map(a => `/articulos/${a.id}`),
   ...index.courses.flatMap(c => [
     `/cursos/${c.id}`,

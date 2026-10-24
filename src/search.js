@@ -82,7 +82,11 @@ async function buildEntries() {
     _text:  normalize([item.description, item.institution, text.get(key)].join(' ')),
   });
 
-  (index.projects ?? []).forEach(p => add(p, 'proyecto', `project:${p.id}`, `/proyectos/${p.id}`));
+  (index.projects ?? []).forEach(p => {
+    add(p, 'proyecto', `project:${p.id}`, `/proyectos/${p.id}`);
+    (p.notes ?? []).filter(n => n.type === 'markdown').forEach(n =>
+      add({ ...n, description: p.title, tags: p.tags }, 'nota', `note:${p.id}/${n.id}`, `/proyectos/${p.id}/${n.id}`));
+  });
   (index.blog ?? []).forEach(a => add(a, 'artículo', `blog:${a.id}`, `/articulos/${a.id}`));
   (index.courses ?? []).forEach(c => {
     add(c, 'curso', `course:${c.id}`, `/cursos/${c.id}`);

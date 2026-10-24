@@ -1,6 +1,45 @@
 {
   "projects": [
     {
+      "type": "programming",
+      "id": "valuacion_de_bonos",
+      "title": "Valuación de Bonos",
+      "institution": "",
+      "description": "Se busca construir una librería que, dado un bono (Cetes o Bono M) y una tasa de rendimiento, calcule su precio, y que mida cuánto cambia ese precio cuando cambian las tasas. Luego alimentarla con datos reales.",
+      "date": "2026-10-09",
+      "tags": [
+        "Finanzas",
+        "Python"
+      ],
+      "file": "",
+      "notes": [
+        {
+          "id": "modulo00",
+          "title": "Tasas de interés, inflación y política monetaria",
+          "type": "markdown",
+          "file": "content/projects/valuacion_de_bonos/modulo00.md"
+        },
+        {
+          "id": "modulo01",
+          "title": "Valor del dinero en el tiempo",
+          "type": "markdown",
+          "file": "content/projects/valuacion_de_bonos/modulo01.md"
+        },
+        {
+          "id": "modulo03",
+          "title": "Proyecto: valuación, duración y convexidad con datos de Banxico",
+          "type": "markdown",
+          "file": "content/projects/valuacion_de_bonos/modulo03.md"
+        },
+        {
+          "id": "modulo04",
+          "title": "Ejercicios",
+          "type": "markdown",
+          "file": "content/projects/valuacion_de_bonos/modulo04.md"
+        }
+      ]
+    },
+    {
       "id": "sitio-web",
       "title": "Este sitio web",
       "description": "Sitio personal construido como SPA con HTML, CSS y JavaScript puro, sin frameworks, y desplegado en Vercel.",
@@ -24,7 +63,7 @@
       "id": "probabilidad",
       "title": "Probabilidad",
       "institution": "",
-      "description": "",
+      "description": "Curso de probabilidad basado en la materia impartida en la Facultad de Ciencias de la UNAM",
       "date": "2026-10-06",
       "tags": [
         "Probabilidad",
