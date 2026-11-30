@@ -18,6 +18,4 @@ $$
 \vec{Y} = \sigma(\zeta) = \sigma \left( \sum_{i=1}^n \vec{x}_i \cdot \vec{w}_i + \vec{b} \right)
 $$
 Existen muchas funciones de activación que pueden usarse, entre las más comunes tenemos ReLU (Rectified Linear Unit), la tangente hiperbólica (tanh) o la función sigmoide, las cuales se muestran a continuación:
-![funciones_activacion](WebPage/assets/img/funciones_activacion.png)
-
-
+![funciones_activacion](/assets/img/funciones_activacion.png)

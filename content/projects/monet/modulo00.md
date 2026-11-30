@@ -6,6 +6,7 @@ order: 1
 
 # ¿Qué es la Morfometría Geométrica? 
  
+Es la rama de la biología que se encarga del análisis cuantitativo de la forma en estructuras biológicas. 
 
 # El cuello de botella en la Morfometría Geomética
 
