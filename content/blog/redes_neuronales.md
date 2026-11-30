@@ -19,3 +19,5 @@ $$
 $$
 Existen muchas funciones de activación que pueden usarse, entre las más comunes tenemos ReLU (Rectified Linear Unit), la tangente hiperbólica (tanh) o la función sigmoide, las cuales se muestran a continuación:
 ![funciones_activacion](/assets/img/funciones_activacion.png)
+*Funciones de activación más comunes: ReLU, tangente hiperbólica y sigmoide.*
+
