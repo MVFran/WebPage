@@ -15,9 +15,7 @@ Pediremos que los experimentos aleatorios que consideremos cumplan teóricamente
 
 ## Espacio Muestral
 
-**Definición:** El espacio muestral, también llamado espacio muestra, de un experimento 
-aleatorio es el conjunto de todos los posibles resultados del experimento y se denota, 
-generalmente, por la letra griega $\Omega$. A un resultado partícular del experimento se le denota por la letra $\omega$.
+**Definición:** El espacio muestral, también llamado espacio muestra, de un experimento aleatorio es el conjunto de todos los posibles resultados del experimento y se denota, generalmente, por la letra griega $\Omega$. A un resultado partícular del experimento se le denota por la letra $\omega$.
 
 En algunos textos se usa también la letra $S$ para denotar al espacio muestral. Proviene del término *Sampling Space*.
 
@@ -80,4 +78,13 @@ $$
 $$
 Además, si se cumple que $\# \Omega < \infty \Rightarrow \#(2^\Omega) = 2^{\#\Omega}$
 
-## Producto Cartesiano
+## Probabilidad Clásica
+
+La probabilidad de un evento $A$ es un número real en el $[0,1]$ que se denota por $P(A)$ y representa una medida de la frecuencia con la que se observa la ocurrencia de este evento cuando se efectúa el experimento aleatorio en cuestión.
+
+**Definición:** Sea $A$ un subconjunto de un espacio muestral $\Omega$ de cardinalidad finita. Se define la probabilidad clásica del evento $A$ como el cociente: 
+$$
+P(A) = \frac{\# A}{\# \Omega}
+$$
+en donde $\# A$ denota la cardinalidad o el número de elementos del conjunto $A$.
+
