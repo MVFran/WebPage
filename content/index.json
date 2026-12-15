@@ -2,11 +2,39 @@
   "projects": [
     {
       "type": "programming",
+      "id": "monet",
+      "title": "Red Neuronal para colocación automática de Landmarks",
+      "institution": "",
+      "description": "Se realiza una arquitectura basada en EfficientNetB0 y DSNT para la colocación automática de Landmarks en imágenes de estructuras biológicas",
+      "date": "2026-11-30",
+      "tags": [
+        "Python",
+        "Deep Learning",
+        "Paleontología"
+      ],
+      "file": "",
+      "notes": [
+        {
+          "id": "modulo00",
+          "title": "Morfometría Geométrica",
+          "type": "markdown",
+          "file": "content/projects/monet/modulo00.md"
+        },
+        {
+          "id": "modulo01",
+          "title": "Flujo del modelo",
+          "type": "markdown",
+          "file": "content/projects/monet/modulo01.md"
+        }
+      ]
+    },
+    {
+      "type": "programming",
       "id": "valuacion_de_bonos",
       "title": "Valuación de Bonos",
       "institution": "",
       "description": "Se busca construir una librería que, dado un bono (Cetes o Bono M) y una tasa de rendimiento, calcule su precio, y que mida cuánto cambia ese precio cuando cambian las tasas. Luego alimentarla con datos reales.",
-      "date": "2026-10-09",
+      "date": "2026-10-24",
       "tags": [
         "Finanzas",
         "Python"
@@ -24,12 +52,6 @@
           "title": "Valor del dinero en el tiempo",
           "type": "markdown",
           "file": "content/projects/valuacion_de_bonos/modulo01.md"
-        },
-        {
-          "id": "modulo03",
-          "title": "Proyecto: valuación, duración y convexidad con datos de Banxico",
-          "type": "markdown",
-          "file": "content/projects/valuacion_de_bonos/modulo03.md"
         },
         {
           "id": "modulo04",
@@ -57,7 +79,33 @@
       "featured": true
     }
   ],
-  "blog": [],
+  "blog": [
+    {
+      "id": "databricks",
+      "title": "Databricks",
+      "description": "Qué es Databricks, cómo funciona su arquitectura lakehouse, sus componentes, casos de uso y una comparación honesta con Snowflake, BigQuery y Microsoft Fabric.",
+      "date": "2026-10-28",
+      "tags": [
+        "Data Base",
+        "SQL",
+        "Databricks",
+        "Data"
+      ],
+      "file": "content/blog/databricks.md",
+      "readingTime": 10
+    },
+    {
+      "id": "redes_neuronales",
+      "title": "Redes Neuronales",
+      "description": "Introducción a las redes neuronales",
+      "date": "2026-07-29",
+      "tags": [
+        "Deep Learning"
+      ],
+      "file": "content/blog/redes_neuronales.md",
+      "readingTime": 1
+    }
+  ],
   "courses": [
     {
       "id": "probabilidad",

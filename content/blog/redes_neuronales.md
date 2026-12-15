@@ -9,7 +9,7 @@ tags: [Deep Learning]
 
 ## El perceptrón y el perceptrón multicapa
 
-En los modelos de Deep Learning, se cuenta con unidades básicas las cuales podemos considerar una única neurona, estos modelos, que tienen por nombre \textit{Perceptrones}, tienen un funcionamiento bastante sencillo en el cual se considera un vector de entrada $\vec{x} = (x_1, x_2, \cdots, x_n)$, asociado a este vector tenemos un vector de pesos $\vec{w} = (w_1, w_2, \cdots , w_n)$, además de un término adicional conocido como sesgo (o bias). El vector de pesos y el sesgo, en un inicio tienen valores aleatorios, los cuales van a refinarse durante el proceso de entrenamiento para acercarse lo más posible a la predicción deseada, para procesar ambos vectores a través del modelo es necesario hacer la suma del producto entrada a entrada de los vectores (producto punto entre $\vec{x}$ y $\vec{w}$) más el sesgo:
+En los modelos de Deep Learning, se cuenta con unidades básicas las cuales podemos considerar una única neurona, estos modelos, que tienen por nombre *Perceptrones*, tienen un funcionamiento bastante sencillo en el cual se considera un vector de entrada $\vec{x} = (x_1, x_2, \cdots, x_n)$, asociado a este vector tenemos un vector de pesos $\vec{w} = (w_1, w_2, \cdots , w_n)$, además de un término adicional conocido como sesgo (o bias). El vector de pesos y el sesgo, en un inicio tienen valores aleatorios, los cuales van a refinarse durante el proceso de entrenamiento para acercarse lo más posible a la predicción deseada, para procesar ambos vectores a través del modelo es necesario hacer la suma del producto entrada a entrada de los vectores (producto punto entre $\vec{x}$ y $\vec{w}$) más el sesgo:
 $$
 \zeta = \sum_{i = 1}^n \vec{x}_i \cdot \vec{w}_i + \vec{b}
 $$
