@@ -50,7 +50,7 @@ La arquitectura completa funciona así:
 2. **Extracción de características:** EfficientNetB0 resume la imagen en mapas de características de baja resolución (8×8), con información semántica sobre la estructura.
 3. **Decodificador:** tres etapas de sobremuestreo suben la resolución hasta 64×64. Las conexiones de salto toman información de capas intermedias de EfficientNetB0 y la combinan con la señal más general, recuperando detalles finos de bordes y contornos.
 4. **Mapas de calor:** la última capa produce un mapa de 64×64 por cada landmark. Cada celda representa la probabilidad de que ese punto esté ahí.
-5. **DSNT:** la capa [DSNT](https://arxiv.org/abs/1801.07365) convierte cada mapa de calor en coordenadas continuas mediante su centro de masa. Además, calcula la dispersión del mapa, una medida de cuánto duda el modelo sobre ese landmark.
+5. **DSNT:** la capa [DSNT](https://arxiv.org/abs/1801.07372) convierte cada mapa de calor en coordenadas continuas mediante su centro de masa. Además, calcula la dispersión del mapa, una medida de cuánto duda el modelo sobre ese landmark.
 
 Predecir mediante mapas de calor tiene ventajas frente a estimar las coordenadas directamente. El mapa conserva la noción espacial de dónde puede estar el punto, permite entrenar toda la red de forma diferenciable y ofrece una señal de incertidumbre. Las coordenadas finales se expresan primero en una escala normalizada y después se devuelven a los píxeles de la imagen original.
 
